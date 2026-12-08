@@ -1,0 +1,44 @@
+### List first page, sorted by title
+GET http://localhost:8082/library/api/books?page=0&size=5&sortBy=title&direction=asc
+Accept: application/json
+
+### Search title or author
+GET http://localhost:8082/library/api/books?query=java&page=0&size=10
+Accept: application/json
+
+### Filter by category
+GET http://localhost:8082/library/api/books?category=Software&page=0&size=10
+Accept: application/json
+
+### Create a book
+POST http://localhost:8082/library/api/books
+Content-Type: application/json
+
+{
+  "title": "Designing Data-Intensive Applications",
+  "author": "Martin Kleppmann",
+  "isbn": "9781449373320",
+  "category": "Software",
+  "publicationYear": 2017,
+  "available": true
+}
+
+### Get by ISBN
+GET http://localhost:8082/library/api/books/isbn/9781449373320
+Accept: application/json
+
+### Update book 1
+PUT http://localhost:8082/library/api/books/1
+Content-Type: application/json
+
+{
+  "title": "Clean Code",
+  "author": "Robert C. Martin",
+  "isbn": "9780132350884",
+  "category": "Software",
+  "publicationYear": 2008,
+  "available": false
+}
+
+### Delete book 1
+DELETE http://localhost:8082/library/api/books/1
