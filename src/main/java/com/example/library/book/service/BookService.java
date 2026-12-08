@@ -18,7 +18,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.Set;
 
 @Service
-@Transactional(readOnly = true)
+//@Transactional(readOnly = true)
 public class BookService {
 
     private static final Set<String> SORTABLE_FIELDS =
@@ -48,7 +48,9 @@ public class BookService {
     }
 
     public BookResponse getById(Long id) {
-        return BookMapper.toResponse(findById(id));
+        Book book = bookRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Book " + id + " not found"));
+        return BookMapper.toResponse(book);
     }
 
     public BookResponse getByIsbn(String isbn) {
@@ -59,13 +61,16 @@ public class BookService {
 
     @Transactional
     public BookResponse create(CreateBookRequest request) {
+        // check if a book with the same ISBN already exists
         if (bookRepository.existsByIsbn(request.isbn())) {
-            throw new DuplicateResourceException("A book with ISBN " + request.isbn() + " already exists");
+            throw new DuplicateResourceException("A book with ISBN " +
+                    request.isbn() + " already exists");
         }
 
         Book book = new Book(request.title(), request.author(), request.isbn(),
                 request.category(), request.publicationYear(), request.available());
-        return BookMapper.toResponse(bookRepository.save(book));
+        Book savedBook = bookRepository.save(book);
+        return BookMapper.toResponse(savedBook);
     }
 
     @Transactional

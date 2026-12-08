@@ -16,9 +16,7 @@ public final class BookMapper {
                 book.getIsbn(),
                 book.getCategory(),
                 book.getPublicationYear(),
-                book.isAvailable(),
-                book.getCreatedAt(),
-                book.getUpdatedAt()
+                book.isAvailable()
         );
     }
 }

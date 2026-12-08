@@ -10,7 +10,8 @@ import jakarta.validation.constraints.Size;
 public record CreateBookRequest(
         @NotBlank @Size(max = 200) String title,
         @NotBlank @Size(max = 120) String author,
-        @NotBlank @Pattern(regexp = "\\d{13}", message = "must contain exactly 13 digits") String isbn,
+        @NotBlank @Pattern(regexp = "\\d{13}",
+                message = "must contain exactly 13 digits") String isbn,
         @NotBlank @Size(max = 80) String category,
         @Min(1450) @Max(2100) int publicationYear,
         @NotNull Boolean available

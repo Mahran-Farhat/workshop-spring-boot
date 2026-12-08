@@ -9,8 +9,6 @@ public record BookResponse(
         String isbn,
         String category,
         int publicationYear,
-        boolean available,
-        LocalDateTime createdAt,
-        LocalDateTime updatedAt
+        boolean available
 ) {
 }

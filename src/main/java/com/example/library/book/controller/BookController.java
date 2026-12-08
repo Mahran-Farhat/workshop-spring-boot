@@ -63,7 +63,15 @@ public class BookController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     @Operation(summary = "Create a book")
+    @Deprecated
     public BookResponse create(@Valid @RequestBody CreateBookRequest request) {
+        return bookService.create(request);
+    }
+
+    @PostMapping("/create-v2")
+    @ResponseStatus(HttpStatus.CREATED)
+    @Operation(summary = "Create a book, this the new version of the create endpoint")
+    public BookResponse createV2(@Valid @RequestBody CreateBookRequest request) {
         return bookService.create(request);
     }
 
